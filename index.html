@@ -53,7 +53,7 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}nav button{padding:
 .find{display:flex;gap:6px;margin-bottom:6px}.find input{flex:1;min-width:0;margin:0}.find button{width:44px;padding:0;flex:none}
 .acc>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;min-height:44px}.acc>summary::before{content:'▶';color:var(--leaf)}.acc[open]>summary::before{content:'▼'}
 .acc>summary h2{flex:1;min-width:0;margin:0}.acc>summary .badge{font-size:.75rem;text-align:right;max-width:45%}.acc[open]>summary{margin-bottom:8px}
-.lock{display:flex;gap:6px;margin-bottom:10px}.lock input{flex:1;min-width:0;margin:0}.rep{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}.rep summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;min-height:32px}.sun label{flex:0 1 36%;align-self:center;font-size:.85rem;white-space:normal}.nest{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0}.nest>summary{cursor:pointer;font-weight:700;min-height:40px;align-content:center}#direct .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#direct .row button,#testBt{width:100%;margin-inline:0}.times>div{flex:1 1 100%;min-width:0;white-space:nowrap}#settings hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.lock{display:flex;gap:6px;margin-bottom:10px}.lock input{flex:1;min-width:0;margin:0}.rep{border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}.rep summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;min-height:32px}.sun select{flex:1;min-width:0}.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:8px}.sub>summary>span:first-child{flex:1;min-width:0}.sub>summary .badge{font-size:.75rem;max-width:45%}.sub>summary::before{content:'▶';color:var(--leaf)}.sub[open]>summary::before{content:'▼'}.sun label{flex:0 1 36%;align-self:center;font-size:.85rem;white-space:normal}.nest{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0}.nest>summary{cursor:pointer;font-weight:700;min-height:40px;align-content:center}#direct .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#direct .row button,#testBt{width:100%;margin-inline:0}.times>div{flex:1 1 100%;min-width:0;white-space:nowrap}#settings hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .paypick{display:flex;gap:8px;margin-bottom:8px}.paypick label{flex:1;position:relative}.paypick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}.paypick span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:8px;font-weight:700}.paypick input:checked+span{background:var(--leaf);border-color:var(--leaf);color:var(--on)}.paypick input:focus-visible+span{outline:2px solid var(--leaf);outline-offset:2px}.paypick input:disabled+span{opacity:.6}
 .pricebox .line{flex-wrap:wrap}.pin{display:flex;gap:6px;margin-left:auto}.pin input{width:7.5em;margin:0}
 .join{margin-bottom:8px}#tJoins{margin:6px 0}#tJoins .on{background:var(--leaf);color:var(--on);border-color:var(--leaf)}#split,#move{width:min(94vw,480px);max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px}#split::backdrop,#move::backdrop{background:#0008}#split label{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--line)}#split label input{width:24px;height:24px;min-height:0;margin:0;flex:none}#split label span{flex:1;min-width:0;overflow-wrap:anywhere}#split .wide,#move .wide{margin:8px 0 0}#sheet .paidItems{margin:8px 0}.join>summary{cursor:pointer;list-style:none;text-align:center;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:10px;font-weight:600}.join .row{margin-top:6px}
@@ -105,6 +105,7 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}nav button{padding:
  <details class="box acc" id="syncCard"><summary><h2>Sync Menu</h2></summary></details>
  <details class="box acc"><summary><h2>Online Store &amp; Hours</h2><span class="badge" id="bStore"></span></summary><small id="storeNote">Sign in under Account / Sign In to change these.</small>
   <div id="shopSettings" hidden>
+   <details class="nest sub"><summary><span>Store hours, Sunday orders and shop location</span><span class="badge" id="bHours"></span></summary>
    <label class="switch">Enable Shop Hours<input id="hoursOn" type="checkbox" role="switch"></label>
    <div class="row times"><div><span>Opens <b id="openAP"></b></span><input id="openTime" type="time" aria-label="Opens at"></div><div><span>Closes <b id="closeAP"></b></span><input id="closeTime" type="time" aria-label="Closes at"></div></div>
    <hr><label for="shopPhone">Shop Contact Phone</label><div class="lock"><input id="shopPhone" type="tel" maxlength="20" autocomplete="off" placeholder="Optional. Shows a Call Shop button" disabled><button type="button" data-edit="shopPhone">Edit</button><button type="button" class="go" data-ok="shopPhone" hidden>Confirm</button><button type="button" data-no="shopPhone" hidden>Cancel</button></div>
@@ -112,8 +113,8 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}nav button{padding:
    <label for="alertSecs" style="display:block;margin-top:12px">New Order Alert Duration (seconds)</label><div class="lock"><input id="alertSecs" type="number" min="1" max="600" inputmode="numeric" disabled><button type="button" data-edit="alertSecs">Edit</button><button type="button" class="go" data-ok="alertSecs" hidden>Confirm</button><button type="button" data-no="alertSecs" hidden>Cancel</button></div>
    <hr><label class="switch">Pause Online Orders Temporarily<input id="paused" type="checkbox" role="switch"></label>
    <label class="switch">Sunday Special Orders<input id="sunSpecial" type="checkbox" role="switch"></label>
-   <div class="lock sun"><label for="sunPlace">Sunday Allowed Place Name</label><input id="sunPlace" maxlength="100" autocomplete="off" placeholder="Area allowed on Sunday" disabled><button type="button" data-edit="sunPlace">Edit</button><button type="button" class="go" data-ok="sunPlace" hidden>Confirm</button><button type="button" data-no="sunPlace" hidden>Cancel</button></div>
-   <label class="switch">Open Online Orders on Sunday (All Areas)<input id="sunAll" type="checkbox" role="switch"></label></div>
+   <div class="lock sun"><label for="sunPlace">Sunday Special Order Place</label><select id="sunPlace"><option value="">None</option></select></div><small id="sunNote"></small>
+   <label class="switch">Open Online Orders on Sunday (All Areas)<input id="sunAll" type="checkbox" role="switch"></label><div id="locSlot"></div></details></div>
   </details>
  <details class="box acc"><summary><h2>Online Payments</h2><span class="badge" id="bPay"></span></summary><small id="payNote">Sign in under Account / Sign In to change these.</small>
   <div id="paySettings" hidden>
@@ -137,7 +138,7 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}nav button{padding:
 import { initOos, oosBtn } from './oos.js';
 import { allLines } from './sync.js';
 import { kot, bill, base64, plain, tableLine, addonKot, revisedKot } from './receipt.js';
-import './delivery.js';
+import {activeHostels} from './delivery.js';
 import './billui.js';
 import { PRICE_FIRST, needsPrice, priceRows, hasUnpriced } from './price.js';
 import { cartBar, customBar } from './cartbar.js';
@@ -1002,10 +1003,14 @@ const pay=payments({getOrders:()=>orders,put,save:patch=>saveShop(patch),say,nat
 let shopConfig={};
 const editingField=id=>!$(id).disabled;
 // A field being edited keeps what is typed until Confirm or Cancel.
-const showConfig=c=>{shopConfig=c;if(!editingField('shopPhone'))$('shopPhone').value=c.phone||'';if(!editingField('sunPlace'))$('sunPlace').value=c.sundayPlace||'';if(!editingField('scriptUrl'))$('scriptUrl').value=c.scriptUrl||'';$('sunSpecial').checked=!!c.sundaySpecial;$('sunAll').checked=!!c.sundayAll;$('hoursOn').checked=!!c.hoursOn;$('openTime').value=c.openTime||'';$('closeTime').value=c.closeTime||'';$('paused').checked=!!c.paused;pay.show(c);for(const k of ['open','close']){const v=c[k+'Time'];$(k+'AP').textContent=v?`(${v.slice(0,2)%12||12}:${v.slice(3)} ${v.slice(0,2)<12?'AM':'PM'})`:''}badges()};
+const showConfig=c=>{shopConfig=c;if(!editingField('shopPhone'))$('shopPhone').value=c.phone||'';fillSun();if(!editingField('scriptUrl'))$('scriptUrl').value=c.scriptUrl||'';$('sunSpecial').checked=!!c.sundaySpecial;$('sunAll').checked=!!c.sundayAll;$('hoursOn').checked=!!c.hoursOn;$('openTime').value=c.openTime||'';$('closeTime').value=c.closeTime||'';$('paused').checked=!!c.paused;pay.show(c);for(const k of ['open','close']){const v=c[k+'Time'];$(k+'AP').textContent=v?`(${v.slice(0,2)%12||12}:${v.slice(3)} ${v.slice(0,2)<12?'AM':'PM'})`:''}badges()};
+const fillSun=()=>{const v=shopConfig.sundayPlace||'',names=activeHostels();$('sunPlace').replaceChildren(new Option('None',''),...names.map(n=>new Option(n,n)));$('sunPlace').value=names.includes(v)?v:'';$('sunNote').textContent=v&&!names.includes(v)?`Saved place "${v}" is not an active hostel. It stays in effect until you pick another.`:''};
+addEventListener('hostels',fillSun);
+addEventListener('hostels-off',e=>{if(e.detail.includes(shopConfig.sundayPlace))saveShop({sundayPlace:''})});
 const t12=v=>`${v.slice(0,2)%12||12}:${v.slice(3)} ${v.slice(0,2)<12?'AM':'PM'}`;
 function badges(){
  const c=shopConfig,p=savedPrinter(),get=k=>{try{return localStorage.getItem(k)}catch{return null}},last=get('lastExport');
+ $('bHours').textContent=shopConfig.paused?'Paused':shopConfig.hoursOn&&shopConfig.openTime&&shopConfig.closeTime?'Hours on':'Hours off';
  $('bStore').textContent=$('signedIn').hidden?'Signed out':c.hoursOn&&c.openTime&&c.closeTime?`${t12(c.openTime)} – ${t12(c.closeTime)}`:'Signed in · no hours';
  $('bPrint').textContent=!btOn()?'Print screen':p?p.name||'Direct':'RawBT';
  $('bCalls').textContent=callerOn()?'Caller on':'Caller off';
@@ -1128,15 +1133,15 @@ function saveShop(patch){
  if(!cloud)return say('Online ordering has not loaded. Reopen the app.');
  const config={...shopConfig,...patch};
  cloud.saveConfig(config);showConfig(config);
- say(config.hoursOn&&(!config.openTime||!config.closeTime)?'Set both opening and closing times, or hours are not applied.':config.sundaySpecial&&!config.sundayPlace?'Enter the Sunday place name, or Sunday stays closed.':'Online order settings saved.')
+ say(config.hoursOn&&(!config.openTime||!config.closeTime)?'Set both opening and closing times, or hours are not applied.':config.sundaySpecial&&!config.sundayPlace?'Pick a Sunday Special Order Place, or Sunday stays closed.':'Online order settings saved.')
 }
-for(const[id,key]of[['hoursOn','hoursOn'],['sunSpecial','sundaySpecial'],['sunAll','sundayAll'],['paused','paused'],['openTime','openTime'],['closeTime','closeTime']])
+for(const[id,key]of[['hoursOn','hoursOn'],['sunSpecial','sundaySpecial'],['sunAll','sundayAll'],['paused','paused'],['openTime','openTime'],['closeTime','closeTime'],['sunPlace','sundayPlace']])
  $(id).onchange=()=>saveShop({[key]:$(id).type==='checkbox'?$(id).checked:$(id).value});
 function lock(id,locked){
  $(id).disabled=locked;
  for(const b of $(id).parentElement.querySelectorAll('button'))b.hidden=b.dataset.edit?!locked:locked
 }
-for(const[id,key]of[['shopPhone','phone'],['sunPlace','sundayPlace'],['scriptUrl','scriptUrl']]){
+for(const[id,key]of[['shopPhone','phone'],['scriptUrl','scriptUrl']]){
  const row=$(id).parentElement;
  row.querySelector('[data-edit]').onclick=()=>{lock(id,false);$(id).focus()};
  row.querySelector('[data-no]').onclick=()=>{lock(id,true);showConfig(shopConfig)};
